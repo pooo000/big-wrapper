@@ -1,0 +1,105 @@
+{
+  "name": "big-wrapper",
+  "version": "0.2.7",
+  "description": "Use the AI subscriptions you already pay for (Claude, ChatGPT/Codex, Gemini, Qwen) to control your computer.",
+  "main": "dist/app/main.js",
+  "scripts": {
+    "build": "tsc -p . && node scripts/copy-assets.js",
+    "start": "npm run build && electron .",
+    "cli": "node dist/cli.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p . --noEmit",
+    "dist": "npm run build && electron-builder",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:win": "npm run build && electron-builder --win"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "bin": {
+    "bw": "dist/cli.js",
+    "bw-computer": "dist/computer/server.js"
+  },
+  "productName": "big wrapper",
+  "author": "Ryan",
+  "build": {
+    "appId": "com.bigwrapper.app",
+    "productName": "big wrapper",
+    "artifactName": "big-wrapper-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/**/*.map",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/*.node",
+      "**/node_modules/sharp/**",
+      "**/node_modules/@img/**",
+      "**/node_modules/@nut-tree-fork/libnut*/**"
+    ],
+    "npmRebuild": false,
+    "mac": {
+      "icon": "build/logo-1024.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "hardenedRuntime": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "big wrapper controls other apps when you ask it to run a task.",
+        "NSScreenCaptureUsageDescription": "big wrapper screenshots your screen so the AI can see what it is doing."
+      },
+      "identity": "-"
+    },
+    "dmg": {
+      "title": "big wrapper ${version}"
+    },
+    "win": {
+      "icon": "build/logo-1024.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "shortcutName": "big wrapper"
+    },
+    "linux": {
+      "icon": "build/logo-1024.png",
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    },
+    "publish": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pooo000/big-wrapper.git"
+  }
+}

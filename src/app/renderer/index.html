@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:" />
+    <title>big wrapper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="mark" src="logo.png" alt="big wrapper" />
+        <h1 class="sr-only">big wrapper</h1>
+      </div>
+
+      <div class="side-head">
+        <h2>Subscriptions</h2>
+        <button id="refresh" class="icon-btn" title="Re-check installed CLIs" aria-label="Re-check installed CLIs">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div id="providers" class="providers" role="radiogroup" aria-label="Subscription"></div>
+      <div id="provider-hint" class="provider-hint"></div>
+
+      <div class="side-foot">
+        <label class="switch">
+          <input type="checkbox" id="autopilot" />
+          <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+          <span class="switch-text">
+            <strong>Autopilot</strong>
+            <small>Also allow the CLI's own shell and file tools without asking</small>
+          </span>
+        </label>
+        <div class="panic">
+          <div class="panic-title">Panic stop</div>
+          <div id="panic-keys" class="keys"></div>
+          <small>or slam the mouse into the top-left corner</small>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="composer" aria-label="New task">
+        <textarea id="prompt" rows="3" placeholder="What should it do on your computer?"></textarea>
+        <div id="examples" class="examples"></div>
+        <div class="composer-bar">
+          <div class="model-field">
+            <span>Model</span>
+            <input id="model" spellcheck="false" />
+          </div>
+          <div class="spacer"></div>
+          <span class="shortcut" id="run-shortcut"></span>
+          <button id="run" class="run">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+            Run
+          </button>
+          <button id="stop" class="stop" hidden>
+            <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>
+            Stop
+          </button>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="timeline-card" aria-label="Activity">
+          <header class="card-head">
+            <h2>Activity</h2>
+            <div class="meta">
+              <span id="steps" class="pill" hidden></span>
+              <span id="elapsed" class="pill" hidden></span>
+              <span id="status" class="status idle">Idle</span>
+            </div>
+          </header>
+          <ol id="timeline" class="timeline" aria-live="polite"></ol>
+        </section>
+
+        <section class="view-card" aria-label="What the agent sees">
+          <header class="card-head">
+            <h2>Agent view</h2>
+            <span id="view-caption" class="pill" hidden></span>
+          </header>
+          <div id="view" class="view">
+            <div class="view-empty">
+              <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 20h8M12 17v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <p>The latest screenshot the agent took shows up here.</p>
+            </div>
+            <img id="shot" alt="Latest screenshot taken by the agent" hidden />
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
