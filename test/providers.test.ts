@@ -1,3 +1,4 @@
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { providers } from "../src/providers";
 import type { McpServerSpec } from "../src/providers";
@@ -34,7 +35,7 @@ describe("launch plans", () => {
   it("gemini: project settings in the run dir, trusted via env, trusted pc server", () => {
     const p = providers.gemini.plan(base);
     const [file, contents] = Object.entries(p.files!)[0];
-    expect(file).toBe("/tmp/run/.gemini/settings.json");
+    expect(file).toBe(path.join("/tmp/run", ".gemini", "settings.json"));
     expect(p.env?.GEMINI_CLI_TRUST_WORKSPACE).toBe("true");
     expect(JSON.parse(contents).mcpServers.pc.trust).toBe(true);
     expect(p.args).toContain("stream-json");
