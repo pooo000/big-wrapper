@@ -79,7 +79,7 @@ npm run dist:mac   # on a Mac: release/*.dmg
 npm run dist:win   # on Windows: release/*.exe
 ```
 
-Pushing a tag like `v0.2.8` runs `.github/workflows/release.yml`, which builds both on
+Every push to `main` runs `.github/workflows/release.yml`, which builds both on
 GitHub's Mac and Windows machines and attaches them to a Release.
 
 ## Run from source
